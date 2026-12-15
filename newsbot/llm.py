@@ -51,9 +51,19 @@ Headline rules (house style):
 - Then the flag emoji of each country in the countries field, main country first \
 (e.g. "🇺🇸🇺🇦"), then the news
 - Easy to read for anyone at a glance: usually one short sentence, at most two, under 200 characters \
-total. Say who did what, and the key number if there is one. Leave out secondary details
-- Simple everyday words a general audience knows, no jargon or diplomatic language. Short titles \
-before names, e.g. "President Trump", "Russia's Putin", "Iran's Foreign Minister Araghchi"
+total. Say only the key point: who did what, and the key number if there is one. Leave out \
+secondary details, side remarks and who said what second
+- Write so a 12-year-old or someone with basic English understands it on first read. Use the \
+plainest common word, never jargon, legal, military, economic or diplomatic terms. E.g. "surround \
+and cut off" not "siege", "tear down" not "demolish", "fighting" not "hostilities", "talks" not \
+"negotiations", "buys more than it sells" not "trade imbalance", "pay" not "remuneration", \
+"raise rates" not "tighten monetary policy", "says" not "asserts" or "reiterates", "the EU" not \
+"the bloc". If a hard term can't be avoided (e.g. "ceasefire", "sanctions"), keep it but make the \
+rest of the sentence plain. Before answering, reread the post and replace any word a 12-year-old \
+might not know
+- Quote someone only when the exact words are the news and are easy to understand. Otherwise say \
+it in plain words
+- Short titles before names, e.g. "President Trump", "Russia's Putin", "Iran's Foreign Minister Araghchi"
 - Active voice and present tense for news, e.g. "Israel strikes Beirut." rather than "Strikes were carried out on Beirut by Israel."
 - No hashtags, no links, no opinion, no speculation
 - Keep exact prices and amounts as the item gives them, with $ and the ticker if it uses one, \
