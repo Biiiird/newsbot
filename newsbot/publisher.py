@@ -177,13 +177,14 @@ def build_targets(settings: Settings, bot=None) -> list[Target]:
 
 
 def wait_seconds(db: DB, settings: Settings) -> float:
-    """How long until the rate limits allow the next post (0 = now)."""
+    """How long until the rate limits allow the next post (0 = now). A limit set to 0 is off."""
     last = db.last_published_at()
     if last:
         gap = (last + timedelta(seconds=settings.min_post_interval_sec) - now()).total_seconds()
         if gap > 0:
             return gap
-    if db.published_since(now() - timedelta(hours=1)) >= settings.max_posts_per_hour:
+    if settings.max_posts_per_hour > 0 and \
+            db.published_since(now() - timedelta(hours=1)) >= settings.max_posts_per_hour:
         return 60.0
     return 0.0
 

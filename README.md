@@ -98,7 +98,7 @@ docker compose run --rm newsbot python -m newsbot telegram-login
 | `AUTO_REQUIRE_LOW_RISK` | true | Set to false to also auto-post stories Claude marks high-risk |
 | `AUTO_REQUIRE_HIGH_TRUST` | true | Set to false to auto-post from sources of any trust level |
 | `MAX_ITEM_AGE_MIN` | 120 | Older items are ignored, so the first run doesn't post old news |
-| `MIN_POST_INTERVAL_SEC` / `MAX_POSTS_PER_HOUR` | 120 / 12 | Rate limits; the most important approved post goes first |
+| `MIN_POST_INTERVAL_SEC` / `MAX_POSTS_PER_HOUR` | 120 / 12 | Rate limits; the most important approved post goes first. 0 turns a limit off |
 | `DEDUP_THRESHOLD` | 85 | Similarity at which two headlines count as the same story |
 
 The house style and scoring rubric are in `SYSTEM_PROMPT` in `newsbot/llm.py`. That prompt is where to tune the channel's voice.

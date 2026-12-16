@@ -255,6 +255,8 @@ async def test_publisher_order_and_rate_limit(db, settings):
     settings.min_post_interval_sec = 0
     settings.max_posts_per_hour = 1
     assert not await publisher.publish_next(db, settings, [rec])  # hourly cap
+    settings.max_posts_per_hour = 0  # no cap
+    assert publisher.wait_seconds(db, settings) == 0
     settings.max_posts_per_hour = 10
     assert await publisher.publish_next(db, settings, [rec])
     assert db.get_post(low)["status"] == "published" and db.get_post(high)["published_at"]
