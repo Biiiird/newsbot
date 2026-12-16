@@ -160,6 +160,17 @@ async def test_no_match_is_not_asked_again_until_new_uploads(db, vsettings):
     assert llm.calls[-1] == ["Putin speaks at Valdai Discussion Club plenary session"]
 
 
+async def test_closest_videos_shown_first(db, vsettings):
+    pid = _published_post(db)
+    _video(db, "Putin meets the Governor of Chelyabinsk Region", source="Reuters")
+    _video(db, "Vladimir Putin full speech at Valdai Discussion Club", source="Reuters")
+    llm = FakeLLM(pick=1)
+    assert await video.match_once(db, vsettings, llm) == {"matched": 1}
+    assert llm.calls[0][0] == "Vladimir Putin full speech at Valdai Discussion Club"
+    (reply,) = db.video_replies_by_status("pending_approval")
+    assert reply["post_id"] == pid
+
+
 async def test_auto_post_and_posts_without_moment_or_too_old(db, vsettings):
     vsettings.video_auto_post = True
     _published_post(db)

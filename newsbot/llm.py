@@ -88,12 +88,17 @@ victims or minors.
 - countries: ISO 3166-1 alpha-2 codes of the countries the post mentions, main country first, \
 at most 3, e.g. ["UA", "RU"]. Use "EU" for the European Union. Empty if none.
 
-Video: if the news is something a named official said or did on camera at a specific occasion \
-(a speech, address, press conference, briefing, interview, summit statement or televised meeting, \
-e.g. by a head of state or government, a minister or a spokesperson), set video_moment to a short \
-description naming the speaker and the occasion, e.g. "Vladimir Putin speech at the Valdai Discussion \
-Club" or "Marco Rubio press conference in Panama City". Otherwise (attacks, reports, decisions \
-announced in writing, anything without a filmed occasion) use "".
+Video: if the news is something a named public figure said out loud or did on camera (a speech, \
+address, press conference, briefing, interview, remarks to reporters, TV appearance, rally, debate \
+in parliament, UN or NATO session, summit statement or televised meeting, e.g. by a head of state or \
+government, a minister, a spokesperson, a party leader, a general or a well-known CEO), set \
+video_moment to a short description naming the speaker, the occasion and the topic, e.g. "Vladimir \
+Putin speech at the Valdai Discussion Club" or "Marco Rubio press conference in Panama City on \
+Venezuela". Statements and claims ("X says ...", "X warns ...", "X claims ...") count too when they \
+were probably spoken: if the item does not say where, name the speaker and the topic, e.g. "Donald \
+Trump remarks to reporters about Iran". Use "" only when it was clearly written (a post on X or \
+Truth Social, a written statement, decree, letter or report) or there is no named speaker \
+(attacks, disasters, market moves).
 
 Duplicates: the message may list posts made in the last hours. If the item reports the same event \
 as one of them, even worded differently, from another angle or with a small new detail, set \
@@ -123,20 +128,23 @@ TOOL = {
             "duplicate_of": {"type": "integer",
                              "description": "Number of the earlier post about the same event, or 0."},
             "video_moment": {"type": "string",
-                             "description": "Speaker and filmed occasion the news is about, or empty."},
+                             "description": "Speaker, filmed occasion and topic the news is about, or empty."},
         },
         "required": ["is_news", "importance", "risk", "category", "headline", "reason", "people", "countries",
                      "duplicate_of", "video_moment"],
     },
 }
 
-MATCH_PROMPT = """You check whether an official video shows the event a news post is about.
+MATCH_PROMPT = """You check whether a video shows the moment a news post is about.
 
 You get the post, the filmed moment it refers to, and a numbered list of videos recently uploaded \
-by official channels (channel, upload time, title, description). Answer with the number of the video \
-that shows that same occasion: the same speaker at the same speech, briefing, interview or meeting. \
-A video of the same person at a different event, or a clip about the same topic by someone else, \
-is not a match. If no video clearly matches, or you are unsure, answer 0.
+by official and news agency channels (channel, upload time, title, description). Answer with the \
+number of the video that shows that same moment: the same speaker at the same speech, briefing, \
+interview or meeting, or, when the moment names no occasion, the same speaker saying what the post \
+reports. A news clip of the moment counts. Prefer the official channel's upload, then the clip that \
+shows the speaker talking rather than a report about it. A video of the same person at a different \
+event or on another topic, a clip about the same topic by someone else, or a reporter's summary \
+without the speaker is not a match. If no video clearly matches, or you are unsure, answer 0.
 
 Always answer by calling the submit_match tool."""
 

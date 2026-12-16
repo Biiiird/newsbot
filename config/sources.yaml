@@ -131,8 +131,9 @@ rss:
 
 # Public Telegram channels, read in real time through a user account (needs TG_API_ID / TG_API_HASH
 # and a one-time `python -m newsbot telegram-login`). Use the @username of the channel.
-# Official video channels. When a post is about a speech, briefing or interview, the matching upload
-# is posted as a reply under it (see newsbot/video.py). YouTube channel feeds:
+# Video channels. When a post is about a speech, briefing, interview or spoken claim, the matching
+# upload is posted as a reply under it (see newsbot/video.py). Official channels first, then news
+# agencies, which upload clips of most speeches within an hour or two. YouTube channel feeds:
 # https://www.youtube.com/feeds/videos.xml?channel_id=<channel id>
 video:
   - name: The White House
@@ -145,6 +146,43 @@ video:
     url: https://www.youtube.com/feeds/videos.xml?channel_id=UCb--64Gl51jIEVE-GLDAVTg
   - name: Kremlin
     url: http://en.kremlin.ru/multimedia/video/feed
+  - name: UK Parliament
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCMasyWuE1P2AaEKw_FkGq9g
+  - name: Bundesregierung
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCcnFmkINMo4Jmkx5mvlCh6g
+  - name: Élysée
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCPaeEhnVIdn4T01gUphIltw
+  - name: European Commission
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCMPaviJxybo1RTdzvYcU91A
+  - name: Israeli PM
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UC4XJnRPZjXhgvVMhXKNSJvQ
+  - name: NATO
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCHlEaKbepQ_S9iIoZPKVQew
+  - name: United Nations
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UC5O114-PQNYkurlTg6hekZw
+  # news agencies: clips of speeches and statements
+  - name: Reuters
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UChqUTb7kYRX8-EiaN3XFrSQ
+  - name: Associated Press
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UC52X5wxOL_s5yw0dQk7NtgA
+  - name: AFP
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UC86dbj-lbDks_hZ5gRKL49Q
+  - name: Forbes Breaking News
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCg40OxZ1GYh3u3jBntB6DLg
+  - name: Sky News
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCoMdktPbSTixAyNGwb-UYkQ
+  - name: Guardian News
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCIRYBXDze5krPDzAEOxFGVA
+  - name: DW News
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCknLrEdhRCp1aegoMqRaCZg
+  - name: France 24
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCQfwfsi5VrQ8yKZ-UWmAEFg
+  - name: Al Jazeera English
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCNye-wNBqNL5ZzHSJj3l8Bg
+  - name: NBC News
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCeY0bbntWzzVIaj2z3QigXg
+  - name: PBS NewsHour
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UC6ZFN9Tx6xh-skXCuRHCDpQ
 
 telegram:
   # - name: Example channel

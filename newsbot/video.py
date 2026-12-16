@@ -1,15 +1,16 @@
-"""Video replies: when a post is about a filmed moment (a speech, briefing, interview...), find the
-official upload and post it as a reply under the news, with a playable link preview.
+"""Video replies: when a post is about a filmed moment (a speech, briefing, interview, spoken claim...),
+find the upload (official channel or news agency clip) and post it as a reply under the news, with a
+playable link preview.
 
 1. The scorer sets video_moment on posts about a filmed occasion (see llm.py).
-2. Official channels' feeds (config/sources.yaml, video:) are polled every VIDEO_POLL_SEC.
+2. Video channels' feeds (config/sources.yaml, video:) are polled every VIDEO_POLL_SEC.
 3. For each published post with a moment, uploads from 12 hours before the post to
    VIDEO_WINDOW_HOURS after it that share a name or keyword with the moment are shown to Claude,
    which picks the one showing that same occasion, or none. Each post/video pair is judged once.
 4. A match becomes a video reply: sent to the admin chat for approval (or approved directly with
    VIDEO_AUTO_POST=true), then posted as a reply to the channel post.
 
-Official uploads usually appear 30 minutes to a few hours after the event, so the news never waits
+Uploads usually appear 30 minutes to a few hours after the event, so the news never waits
 for the video. Videos are linked, not re-uploaded: YouTube links play inside Telegram, and other
 pages (kremlin.ru) show a large preview card."""
 from __future__ import annotations
@@ -36,10 +37,10 @@ LOOKBACK = timedelta(hours=12)  # a live stream or speech can be uploaded before
 MAX_VIDEO_AGE = timedelta(days=2)  # older uploads in a feed are never stored
 MAX_CANDIDATES = 15  # videos shown to Claude in one check
 STOPWORDS = {
-    "about", "address", "after", "against", "amid", "briefing", "conference", "delivers", "during",
-    "full", "from", "interview", "joins", "live", "meeting", "minister", "news", "official", "press",
-    "president", "remarks", "says", "secretary", "speaks", "speech", "statement", "that", "their",
-    "this", "visit", "with",
+    "about", "address", "after", "against", "amid", "briefing", "claims", "conference", "delivers",
+    "during", "full", "from", "interview", "joins", "live", "meeting", "minister", "news", "official",
+    "press", "president", "remarks", "reporters", "says", "secretary", "speaks", "speech", "statement",
+    "tells", "that", "their", "this", "video", "visit", "warns", "watch", "with",
 }
 
 
@@ -55,7 +56,7 @@ def reply_html(video) -> str:
 
 # ---------- 1. collect uploads ----------
 async def poll_once(db: DB, settings: Settings, client: httpx.AsyncClient) -> int:
-    """Store new uploads from the official channels. Returns how many were new."""
+    """Store new uploads from the video channels. Returns how many were new."""
     sources = settings.video_sources
     results = await asyncio.gather(*(fetch_source(client, s) for s in sources), return_exceptions=True)
     new = 0
@@ -81,7 +82,9 @@ async def match_once(db: DB, settings: Settings, llm: LLM) -> Counter:
         if not videos:
             continue
         words = keywords(post["video_moment"])
-        related = [dict(v) for v in videos if keywords(f"{v['title']} {v['description'] or ''}") & words]
+        overlap = {v["id"]: len(keywords(f"{v['title']} {v['description'] or ''}") & words) for v in videos}
+        # news channels upload a lot: show Claude the closest matches first
+        related = sorted((dict(v) for v in videos if overlap[v["id"]]), key=lambda v: -overlap[v["id"]])
         candidates = related[:MAX_CANDIDATES]
         n = 0
         if candidates:
